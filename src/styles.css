@@ -1,0 +1,125 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-jungle-deep: var(--jungle-deep);
+  --color-jungle-mid: var(--jungle-mid);
+  --color-jungle-light: var(--jungle-light);
+  --color-sand: var(--sand);
+  --color-sand-dark: var(--sand-dark);
+  --color-tiger: var(--tiger);
+  --color-tiger-light: var(--tiger-light);
+  --color-night: var(--night);
+  --color-night-mid: var(--night-mid);
+  --color-night-light: var(--night-light);
+  --color-white: var(--white);
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-accent: 'Cormorant Garamond', Georgia, serif;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Brand */
+  --jungle-deep: #1F4D3A;
+  --jungle-mid: #2F6B4A;
+  --jungle-light: #3A7A5A;
+  --sand: #D9D2C4;
+  --sand-dark: #B8B0A0;
+  --tiger: #C57A2D;
+  --tiger-light: #E8A04A;
+  --night: #181818;
+  --night-mid: #222222;
+  --night-light: #2A2A2A;
+  --white: #F5F2ED;
+
+  /* Shadcn mapped to dark jungle */
+  --background: #181818;
+  --foreground: #F5F2ED;
+  --card: #222222;
+  --card-foreground: #F5F2ED;
+  --popover: #222222;
+  --popover-foreground: #F5F2ED;
+  --primary: #C57A2D;
+  --primary-foreground: #181818;
+  --secondary: #1F4D3A;
+  --secondary-foreground: #F5F2ED;
+  --muted: #2A2A2A;
+  --muted-foreground: #D9D2C4;
+  --accent: #2F6B4A;
+  --accent-foreground: #F5F2ED;
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: #F5F2ED;
+  --border: rgba(217, 210, 196, 0.12);
+  --input: rgba(217, 210, 196, 0.15);
+  --ring: #C57A2D;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body {
+    background-color: var(--color-night);
+    color: var(--color-white);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); }
+}
+
+@keyframes leaf-float {
+  0% { transform: translateY(20vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.25; }
+  90% { opacity: 0.2; }
+  100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+.leaf-float { animation: leaf-float linear infinite; }
+
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+.bounce-soft { animation: bounce-soft 2s ease-in-out infinite; }
+
+.font-display { font-family: var(--font-display); }
+.font-body { font-family: var(--font-body); }
+.font-accent { font-family: var(--font-accent); font-style: italic; }
+
+.jungle-gradient {
+  background: linear-gradient(135deg, var(--jungle-deep) 0%, var(--night) 100%);
+}
+.tiger-gradient {
+  background: linear-gradient(135deg, var(--tiger) 0%, var(--tiger-light) 100%);
+}
+.hero-overlay {
+  background: linear-gradient(180deg, rgba(24,24,24,0.5) 0%, rgba(24,24,24,0.7) 60%, var(--night) 100%);
+}
