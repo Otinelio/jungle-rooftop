@@ -1,1 +1,0 @@
-import{k as a,p as t}from"./index-VcKMwYNa.js";const m=a()(t(s=>({orders:[],add:r=>s(e=>({orders:[r,...e.orders]})),setStatus:(r,e)=>s(d=>({orders:d.orders.map(o=>o.id===r?{...o,status:e}:o)})),remove:r=>s(e=>({orders:e.orders.filter(d=>d.id!==r)}))}),{name:"jungle_orders"}));export{m as u};

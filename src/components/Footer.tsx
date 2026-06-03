@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Facebook, MapPin, Phone, Clock, Leaf } from "lucide-react";
+import logoSrc from "../../Assets/images/logoTheJungle.png";
 
 export function Footer() {
   return (
@@ -10,11 +11,8 @@ export function Footer() {
       </div>
       <div className="relative max-w-7xl mx-auto px-6 lg:px-10 py-16 grid md:grid-cols-3 gap-12">
         <div>
-          <div className="flex items-center gap-2 mb-3">
-            <span className="inline-flex w-9 h-9 rounded-full bg-jungle-deep items-center justify-center">
-              <Leaf className="w-5 h-5 text-tiger-light" />
-            </span>
-            <span className="font-display text-xl">THE JUNGLE</span>
+          <div className="flex items-center gap-3 mb-3">
+            <img src={logoSrc} alt="The Jungle logo" className="h-12 w-auto max-w-[10rem]" />
           </div>
           <p className="font-accent text-tiger-light text-xl">Perché au-dessus de Lomé</p>
           <div className="flex gap-4 mt-6">

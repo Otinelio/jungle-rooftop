@@ -1,7 +1,8 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X, Leaf } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import logoSrc from "../../Assets/images/logoTheJungle.png";
 
 const links = [
   { to: "/", label: "Accueil" },
@@ -32,11 +33,8 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-20">
-        <Link to="/" className="flex items-center gap-2 text-white">
-          <span className="inline-flex w-9 h-9 rounded-full bg-jungle-deep items-center justify-center">
-            <Leaf className="w-5 h-5 text-tiger-light" />
-          </span>
-          <span className="font-display text-xl tracking-wide">THE JUNGLE</span>
+        <Link to="/" className="flex items-center gap-3 text-white">
+          <img src={logoSrc} alt="The Jungle logo" className="h-16 w-auto" />
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">
